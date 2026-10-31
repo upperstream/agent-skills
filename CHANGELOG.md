@@ -12,6 +12,11 @@
 - Update `document-standards` skill to version 1.2.0 to cover
   commit-message prose formatting rules.
 
+### Fixed
+
+- Move `document-standards` skill definition from `.agents` directory to
+  `.agents/skills` directory.
+
 ## [20261023][]
 
 ### Added
