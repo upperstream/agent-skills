@@ -11,6 +11,8 @@
 
 - Update `document-standards` skill to version 1.2.0 to cover
   commit-message prose formatting rules.
+- Apply `vcs-commit-message-standards` skill and relevant skills to this
+  project.
 
 ### Fixed
 
