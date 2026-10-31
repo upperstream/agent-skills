@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [Unreleased][]
+
+### Added
+
+- Add reusable `vcs-commit-message-standards` skill version 1.0.0 for
+  commit message standards.
+
+### Changed
+
+- Update `document-standards` skill to version 1.2.0 to cover
+  commit-message prose formatting rules.
+
 ## [20261023][]
 
 ### Added
@@ -37,5 +49,6 @@
   instructions.
 - Add README with project overview and licensing information.
 
+[Unreleased]: https://github.com/upperstream/agent-skills/compare/20261023...HEAD
 [20261023]: https://github.com/upperstream/agent-skills/compare/20260927...20261023
 [20260927]: https://github.com/upperstream/agent-skills/releases/tag/20260927

@@ -49,6 +49,15 @@ attribution format and agent-specific considerations.
 Read the reusable skill at
 [`generic/vcs-commit-message-attribution/SKILL.md`][commit-attribution].
 
+### `vcs-commit-message-standards`
+
+Guidance for writing commit messages for any version control system.
+It covers Conventional Commits prefixes, standard verb terminology,
+subject line character limits, and body wrapping.
+
+Read the reusable skill at
+[`generic/vcs-commit-message-standards/SKILL.md`][commit-standards].
+
 ## Repository layout
 
 Skills in the `generic/` directory are agent-independent, whilst
@@ -72,7 +81,9 @@ skills in other top-level directories are specific to a certain agent
     │   ├── references/
     │   │   └── applying-to-projects.md
     │   └── SKILL.md
-    └── vcs-commit-message-attribution/
+    ├── vcs-commit-message-attribution/
+    │   └── SKILL.md
+    └── vcs-commit-message-standards/
         └── SKILL.md
 ```
 
@@ -84,6 +95,7 @@ terms in [`LICENSE.txt`](LICENSE.txt).
 [document-standards]: generic/document-standards/SKILL.md
 [export-conversation]: antigravity/export-conversation/SKILL.md
 [commit-attribution]: generic/vcs-commit-message-attribution/SKILL.md
+[commit-standards]: generic/vcs-commit-message-standards/SKILL.md
 [pre-commit-documentation]: generic/pre-commit-documentation/SKILL.md
 [pre-commit-adoption]:
   generic/pre-commit-documentation/references/applying-to-projects.md
