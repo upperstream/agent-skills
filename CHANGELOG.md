@@ -13,6 +13,9 @@
 
 ### Changed
 
+- Refine issue `20261228094220` with the suggested installer path,
+  required destination argument, `-i` and `-l` operations, and proposed
+  skill listing when invoked without arguments.
 - Update `document-standards` skill to version 1.2.0 to cover
   commit-message prose formatting rules.
 - Apply `vcs-commit-message-standards` skill and relevant skills to this
