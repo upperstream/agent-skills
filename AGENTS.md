@@ -3,12 +3,40 @@
 ## Documentation
 
 Follow the repository-specific guidance in
-`.agents/document-standards/SKILL.md` when creating or editing
+`.agents/skills/document-standards/SKILL.md` when creating or editing
 documentation, including this file.
 
 The reusable `document-standards` skill is maintained at
 `generic/document-standards/SKILL.md`.  Keep that skill distinct from
 the repository-specific agent instructions.
+
+## Issue management
+
+Track issues as Markdown tickets in this repository, not GitHub Issues.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md) for the ticket lifecycle and
+[tools/README.md](tools/README.md) for the helper's command contract.
+
+* Check `ISSUES.md` and `issues/closed/` before creating a duplicate.
+* Keep open tickets in `issues/open/` and resolved tickets in
+  `issues/closed/`.  Use the full 14-digit ID or pathname in references.
+* Keep ticket metadata, filenames and the open-ticket list consistent.
+  Record decisions, progress, resolution and verification in the ticket.
+* Include related ticket changes with code or documentation changes.
+  GitHub issue numbers, closing keywords and merges do not update
+  tickets.
+* Run the helper from the repository root, one instance at a time.
+  Opening stages the new ticket and `ISSUES.md`; closing stages the
+  rename and list but leaves closed metadata and dirty ticket edits
+  unstaged.  Review those edits before staging them.  Neither command
+  commits or pushes changes.
+
+Ticket prose has the spelling and sentence-spacing exceptions defined
+in the repository-specific document standards.  AI agents may apply the
+project conventions automatically when assisting with tickets.
+
+Run `sh tests/integration/issue.sh` after changing the helper.  Tests
+require a writable `TMPDIR` and use disposable Git repositories; never
+use this project's tickets as test fixtures.
 
 ## Skills
 

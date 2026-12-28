@@ -4,6 +4,14 @@ This repository contains reusable instructions for AI coding agents.
 Each skill provides focused guidance that an agent can follow when
 working on a task.
 
+## Contributing and issues
+
+Track issues as Markdown tickets in Git, not GitHub Issues.  See the
+[open ticket list](ISSUES.md) and the
+[contributor guide](CONTRIBUTING.md)
+for creating, updating and closing tickets with `tools/issue.sh`.
+Agent instructions are in [AGENTS.md](AGENTS.md).
+
 ## Available skills
 
 ### `document-standards`
@@ -15,7 +23,7 @@ emphasis.
 Read the reusable skill at
 [`generic/document-standards/SKILL.md`][document-standards].
 Repository-specific agent instructions are in
-`.agents/document-standards/SKILL.md`.
+`.agents/skills/document-standards/SKILL.md`.
 
 ### `export-conversation`
 
@@ -67,24 +75,38 @@ skills in other top-level directories are specific to a certain agent
 ```text
 .
 ├── .agents/
-│   └── document-standards/
-│       └── SKILL.md
+│   └── skills/
+│       ├── document-standards/
+│       │   └── SKILL.md
+│       ├── vcs-commit-message-attribution/
+│       │   └── SKILL.md
+│       └── vcs-commit-message-standards/
+│           └── SKILL.md
 ├── antigravity/
 │   └── export-conversation/
 │       ├── scripts/
 │       │   └── export_conversation.js
 │       └── SKILL.md
-└── generic/
-    ├── document-standards/
-    │   └── SKILL.md
-    ├── pre-commit-documentation/
-    │   ├── references/
-    │   │   └── applying-to-projects.md
-    │   └── SKILL.md
-    ├── vcs-commit-message-attribution/
-    │   └── SKILL.md
-    └── vcs-commit-message-standards/
-        └── SKILL.md
+├── generic/
+│   ├── document-standards/
+│   │   └── SKILL.md
+│   ├── pre-commit-documentation/
+│   │   ├── references/
+│   │   │   └── applying-to-projects.md
+│   │   └── SKILL.md
+│   ├── vcs-commit-message-attribution/
+│   │   └── SKILL.md
+│   └── vcs-commit-message-standards/
+│       └── SKILL.md
+├── issues/
+│   ├── closed/
+│   └── open/
+├── tests/
+│   └── integration/
+│       └── issue.sh
+└── tools/
+    ├── README.md
+    └── issue.sh
 ```
 
 ## Licensing

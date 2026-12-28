@@ -4,6 +4,10 @@
 
 ### Added
 
+- Adopt leadnum's repository-local issue management workflow, ticket
+  helper and integration tests.  Add an open-ticket list, ticket
+  directories and contributor guidance, including ticket prose style
+  exceptions.
 - Add reusable `vcs-commit-message-standards` skill version 1.0.0 for
   commit message standards.
 
@@ -16,6 +20,9 @@
 
 ### Fixed
 
+- Reject indexed open-ticket destinations even when their worktree
+  files are absent, preserving the previous Git index and worktree.
+- Correct document standards paths in the agent instructions and README.
 - Move `document-standards` skill definition from `.agents` directory to
   `.agents/skills` directory.
 
