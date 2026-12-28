@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add issue `20261228103302` for project-root placeholders in skill
+  definitions, separately from skill installation.
 - Adopt leadnum's repository-local issue management workflow, ticket
   helper and integration tests.  Add an open-ticket list, ticket
   directories and contributor guidance, including ticket prose style
