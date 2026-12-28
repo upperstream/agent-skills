@@ -15,6 +15,10 @@
 
 ### Changed
 
+- Clarify issue `20261228094220` with project-root validation,
+  installation layout, mutually exclusive operations, referenced-skill
+  advice and skip warnings.  Exclude project-local source skills,
+  permit self-installation and link the separate path-portability issue.
 - Refine issue `20261228094220` with the suggested installer path,
   required destination argument, `-i` and `-l` operations, and proposed
   skill listing when invoked without arguments.
