@@ -1,7 +1,7 @@
 ---
 id: 20261228103302
 subject: portable_skill_paths
-status: open
+status: closed
 ---
 
 # Use project-root placeholders in skill paths
@@ -61,3 +61,51 @@ This separates skill-definition portability from installer proposal
 
 * The exact placeholder notation and where its substitution convention
   should be documented for reuse across skill definitions.
+
+## Decisions
+
+* Use `<project_root>` as the project-root placeholder in skill
+  definitions, matching the destination-layout notation in
+  `issues/open/20261228094220_skill_installer.md`.
+* Document the `<project_root>` substitution rule directly inside each
+  affected skill definition so installed copies remain self-contained,
+  and record the reusable authoring convention in `AGENTS.md` under
+  `## Skills`.
+
+## Resolution
+
+* Updated `antigravity/export-conversation/SKILL.md` (version `1.0.1`)
+  to replace hard-coded `/workspaces` paths with quoted
+  `"<project_root>/.agents/skills/export-conversation/scripts/export_conversation.js"`
+  invocations and to explain that `<project_root>` is a literal
+  placeholder that must be replaced before running a command (not a
+  shell variable or installer-expanded token).  Preserved the
+  skill-local relative script link and the `~/.gemini/antigravity-cli`
+  application-data default.
+* Audited all other skill definitions (`generic/document-standards`,
+  `generic/pre-commit-documentation`,
+  `generic/vcs-commit-message-attribution`,
+  `generic/vcs-commit-message-standards`, and project-local skills under
+  `.agents/skills/`) and confirmed none hard-code a project-root path.
+* Left `antigravity/export-conversation/scripts/export_conversation.js`
+  and its command options unchanged.
+* Documented the `<project_root>` placeholder convention for future
+  skills in `AGENTS.md`.
+* Updated the relative link to this ticket in
+  `issues/open/20261228094220_skill_installer.md` to point to
+  `issues/closed/`.
+
+## Verification
+
+* Installed `antigravity/export-conversation` into disposable project
+  roots outside `/workspaces`, including both a plain path and a path
+  containing spaces, and ran the documented `node` invocations against
+  a disposable transcript fixture (`--help`, `--list`, `--output`,
+  `--id` with a spaced output filename, and `--no-tools`).  All
+  invocations resolved the helper under
+  `<project_root>/.agents/skills/export-conversation/scripts/` and
+  produced the expected outputs.
+* Confirmed no `/workspaces` references remain in any skill definition.
+* Confirmed
+  `antigravity/export-conversation/scripts/export_conversation.js` has
+  no modifications.

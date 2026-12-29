@@ -44,6 +44,17 @@ Maintain reusable, agent-independent skills in the `generic/`
 directory, and agent-specific skills in directories designated for each
 agent (such as `antigravity/`).
 
+When a skill definition references installed skill files under a
+destination project directory, use the `<project_root>` placeholder
+rather than a hard-coded workspace path and preserve the installed skill
+path beneath it (for example,
+`<project_root>/.agents/skills/<skill>/...`).  Quote example paths so
+project roots containing spaces work safely, and state in the skill
+definition that `<project_root>` is a literal placeholder that must be
+replaced with the actual project root before running a command, not a
+shell variable or an installer-expanded token.  Keep skill-local
+relative links and unrelated application-data paths unchanged.
+
 ## Before committing
 
 When asked to commit changes, update relevant documentation so that it

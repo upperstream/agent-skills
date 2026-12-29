@@ -29,6 +29,10 @@
 
 ### Fixed
 
+- Replace hard-coded `/workspaces` paths in `export-conversation` skill
+  version 1.0.1 with the quoted `<project_root>` placeholder, document
+  the project-root substitution convention in `AGENTS.md`, and close
+  issue `20261228103302`.
 - Reject indexed open-ticket destinations even when their worktree
   files are absent, preserving the previous Git index and worktree.
 - Correct document standards paths in the agent instructions and README.

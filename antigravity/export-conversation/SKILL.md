@@ -7,12 +7,13 @@ description: >-
   current or ongoing conversation to Markdown.
 compatibility: Antigravity
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Export Conversation Skill
 
-This skill exports conversation logs into human-readable Markdown files.  It is primarily designed to capture the ongoing conversation
+This skill exports conversation logs into human-readable Markdown
+files.  It is primarily designed to capture the ongoing conversation
 session whilst it is active, but can also export any historic
 conversation recorded in the Antigravity application directory.
 
@@ -25,27 +26,35 @@ conversation recorded in the Antigravity application directory.
 
 ## Usage Procedure
 
+In the commands below, `<project_root>` is a literal placeholder for
+the destination project root directory in which this skill is installed
+(under `.agents/skills/export-conversation/`).  It is neither a shell
+variable nor expanded automatically by an installer.  Replace
+`<project_root>` with the actual project root path before running a
+command, keeping the quotes around the script path so project roots
+containing spaces work safely.
+
 When requested to export or convert the conversation history, follow
 these steps:
 
 1. Execute the export helper script to export the ongoing conversation:
 
    ```bash
-   node /workspaces/.agents/skills/export-conversation/scripts/export_conversation.js --output conversation-export.md
+   node "<project_root>/.agents/skills/export-conversation/scripts/export_conversation.js" --output conversation-export.md
    ```
 
 2. If the user specifies a particular conversation identifier, pass the
    `--id` argument explicitly:
 
    ```bash
-   node /workspaces/.agents/skills/export-conversation/scripts/export_conversation.js --id <CONVERSATION_ID> --output <OUTPUT_FILE>
+   node "<project_root>/.agents/skills/export-conversation/scripts/export_conversation.js" --id <CONVERSATION_ID> --output "<OUTPUT_FILE>"
    ```
 
 3. To omit tool call execution details and retain dialogue exclusively,
    supply the `--no-tools` flag:
 
    ```bash
-   node /workspaces/.agents/skills/export-conversation/scripts/export_conversation.js --no-tools --output conversation-clean.md
+   node "<project_root>/.agents/skills/export-conversation/scripts/export_conversation.js" --no-tools --output conversation-clean.md
    ```
 
 4. Verify that the destination file has been written, and report the
