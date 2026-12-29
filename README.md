@@ -12,6 +12,15 @@ Track issues as Markdown tickets in Git, not GitHub Issues.  See the
 for creating, updating and closing tickets with `tools/issue.sh`.
 Agent instructions are in [AGENTS.md](AGENTS.md).
 
+## Installing skills
+
+Use `tools/install_skill.sh` to copy selected skills into a project's
+`.agents/skills/` directory.  List available skills with `-l` (or no
+arguments), install explicitly with `PROJECT_ROOT SKILL...`, or select
+interactively with `-i PROJECT_ROOT`.  See the
+[tool documentation](tools/README.md) for prerequisites, destination
+layout, conflict handling and examples.
+
 ## Available skills
 
 ### `document-standards`
@@ -103,9 +112,11 @@ skills in other top-level directories are specific to a certain agent
 │   └── open/
 ├── tests/
 │   └── integration/
+│       ├── install_skill.sh
 │       └── issue.sh
 └── tools/
     ├── README.md
+    ├── install_skill.sh
     └── issue.sh
 ```
 

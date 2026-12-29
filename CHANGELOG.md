@@ -4,6 +4,11 @@
 
 ### Added
 
+- Add POSIX shell skill installer `tools/install_skill.sh` with
+  listing (`-l` and bare invocation), non-interactive installation,
+  interactive multi-selection (`-i`), source `.agents/` exclusion,
+  skip warnings and referenced-skill advice, along with integration
+  tests and documentation, and close issue `20261228094220`.
 - Add issue `20261228103302` for project-root placeholders in skill
   definitions, separately from skill installation.
 - Adopt leadnum's repository-local issue management workflow, ticket

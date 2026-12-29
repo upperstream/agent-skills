@@ -81,17 +81,108 @@ Global help flags precede the verb.  Successful operations return `0`;
 invalid command lines and tickets not found in this project return `2`;
 cancellation and operational failures return `1`.
 
+## Skill installer
+
+Install selected skills from this repository into a destination project
+root with `tools/install_skill.sh`.  The script requires a POSIX shell
+and standard utilities; neither Git nor interactive UI packages are
+required.
+
+Available skills are discovered from top-level skill directories in
+`CATEGORY/SKILL` form (for example, `generic/document-standards` and
+`antigravity/export-conversation`).  Source skills under `.agents/`
+serve this repository itself; they are excluded from listing,
+interactive selection and explicit installation.
+
+List available skills without requiring a destination or modifying
+files:
+
+    tools/install_skill.sh -l
+    tools/install_skill.sh
+
+Invoking the script with no options or arguments lists available skills
+and exits, matching `-l` (or `--list`).
+
+Install one or more skills non-interactively (the default installation
+mode):
+
+    tools/install_skill.sh /path/to/project generic/document-standards
+    tools/install_skill.sh /path/to/project document-standards \
+        antigravity/export-conversation
+
+A bare `SKILL` name is accepted when it uniquely identifies one
+available skill.  Use the qualified `CATEGORY/SKILL` identifier when
+multiple categories share a skill name or when explicit disambiguation
+is preferred.
+
+Select multiple skills interactively with `-i` (or `--interactive`):
+
+    tools/install_skill.sh -i /path/to/project
+
+The interactive prompt displays a numbered list of available skills on
+standard error and reads space- or comma-separated numbers, ranges
+(such as `1-3`), skill identifiers, `a` for all skills, or `q` to
+cancel.  End of input (Ctrl-d) or Ctrl-c cancels installation without
+changing the destination.
+
+Both installation modes require `PROJECT_ROOT` on the command line.
+The destination must already exist as a directory; Git metadata or
+other project markers are not required.  This repository's own root is
+also a valid destination:
+
+    tools/install_skill.sh . generic/pre-commit-documentation
+
+Listing (`-l`), non-interactive installation, interactive installation
+(`-i`) and help (`-h`, `-H`, `--help`) are mutually exclusive.
+Combined operations are rejected without modifying files or starting
+interactive selection.
+
+### Destination layout and conflict handling
+
+Selected skills are copied into `<project_root>/.agents/skills/<skill>`,
+preserving each skill's definition, documents, companion scripts and
+file permissions without rewriting paths inside skill files.  Copying
+keeps installed skills self-contained in the destination project.
+
+If `<project_root>/.agents/skills/<skill>` already exists, the
+installer skips that skill, leaves its contents unchanged and prints a
+warning to standard error.  Unselected skills are not installed, and
+unrelated project files are preserved.
+
+Each skill is installed independently; referenced skills are not
+installed automatically.  After a successful installation, the script
+prints advice naming any referenced available skills that are not yet
+present at the destination.
+
+Installation stages each skill copy beside the destination before
+moving it into place.  If copying fails, the incomplete staging
+directory is removed, any newly created empty `.agents` directories are
+cleaned up when nothing was installed, and already-completed skills are
+left intact.
+
+### Exit statuses
+
+* `0`: Success, including listing, help and installations where
+  existing destination skills were skipped with warnings.
+* `1`: Operational failure or interactive cancellation.
+* `2`: Invalid command line, conflicting operations, invalid project
+  root or invalid, ambiguous or excluded skill selection.
+
 ## Verification
 
-Run syntax checks and the integration suite from the repository root:
+Run syntax checks and the integration suites from the repository root:
 
     sh -n tools/issue.sh
     sh -n tests/integration/issue.sh
     sh tests/integration/issue.sh
+    sh -n tools/install_skill.sh
+    sh -n tests/integration/install_skill.sh
+    sh tests/integration/install_skill.sh
 
-The tests require a writable `TMPDIR` and use disposable Git
-repositories, not this project's tickets or Git index.  Set
-`ISSUE_SHELL` to select another shell for the tool.
+The tests require a writable `TMPDIR` and use disposable directories
+and repositories, not this project's tickets, skills or Git index.
+Set `ISSUE_SHELL` or `INSTALL_SKILL_SHELL` to select another shell for
+the corresponding tool.
 
 The tool and tests are adopted from
 [leadnum][upstream] at revision
