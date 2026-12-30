@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## [Unreleased][]
+## [20261230][]
 
 ### Added
 
@@ -81,6 +81,6 @@
   instructions.
 - Add README with project overview and licensing information.
 
-[Unreleased]: https://github.com/upperstream/agent-skills/compare/20261023...HEAD
+[20261230]: https://github.com/upperstream/agent-skills/compare/20261023...20261230
 [20261023]: https://github.com/upperstream/agent-skills/compare/20260927...20261023
 [20260927]: https://github.com/upperstream/agent-skills/releases/tag/20260927
